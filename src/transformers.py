@@ -17,7 +17,8 @@ class HighMissingDropper(BaseEstimator, TransformerMixin):
     """Drop columns whose missing share on the *fitting* data exceeds ``threshold``.
 
     ``exempt`` columns are kept regardless (structural nulls handled elsewhere);
-    ``always_drop`` columns are removed regardless (e.g. redundant duplicates).
+    ``always_drop`` columns are removed regardless (e.g. redundant duplicates); it may also be a
+    callable ``columns -> list`` evaluated on the fitting frame's column names.
     """
 
     def __init__(self, threshold=config.DROP_MISSING_THRESHOLD, exempt=(), always_drop=()):
@@ -28,7 +29,8 @@ class HighMissingDropper(BaseEstimator, TransformerMixin):
     def fit(self, X: pd.DataFrame, y=None):
         share = X.isna().mean()
         high = share[share > self.threshold].index
-        self.drop_ = sorted((set(high) - set(self.exempt)) | (set(self.always_drop) & set(X.columns)))
+        always = self.always_drop(X.columns) if callable(self.always_drop) else self.always_drop
+        self.drop_ = sorted((set(high) - set(self.exempt)) | (set(always) & set(X.columns)))
         self.missing_share_ = share
         self.feature_names_in_ = np.asarray(X.columns)
         return self
@@ -95,6 +97,30 @@ class RareCategoryGrouper(BaseEstimator, TransformerMixin):
         for c in X.columns:
             known = X[c].isin(self.keep_[c]) | X[c].isna()
             out.loc[~known, c] = self.other
+        return out
+
+    def get_feature_names_out(self, input_features=None):
+        return self.feature_names_in_
+
+
+class FrequencyEncoder(BaseEstimator, TransformerMixin):
+    """Replace each level by its share of the fitting rows (unseen levels -> 0).
+
+    Unlike target encoding it never looks at TARGET, so it cannot leak the label; the price is that it
+    only captures how *common* a level is, not how risky.
+    """
+
+    def fit(self, X, y=None):
+        X = pd.DataFrame(X)
+        self.freq_ = {c: X[c].astype("object").value_counts(normalize=True, dropna=False) for c in X.columns}
+        self.feature_names_in_ = np.asarray(X.columns)
+        return self
+
+    def transform(self, X):
+        X = pd.DataFrame(X)
+        out = pd.DataFrame(index=X.index)
+        for c in X.columns:
+            out[c] = X[c].astype("object").map(self.freq_[c]).astype(float).fillna(0.0)
         return out
 
     def get_feature_names_out(self, input_features=None):

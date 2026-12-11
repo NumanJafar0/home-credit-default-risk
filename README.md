@@ -14,7 +14,7 @@ step that learns from data is fitted on training rows only.
 | Phase | Notebook | Status |
 |---|---|---|
 | 1. Data cleaning | `notebooks/01_data_cleaning.ipynb` | ✅ done |
-| 2. EDA & statistical testing | `notebooks/02_eda_statistical_tests.ipynb` | ⏳ |
+| 2. EDA & statistical testing | `notebooks/02_eda_statistical_tests.ipynb` | ✅ done |
 | 3. Feature engineering & imbalance | `notebooks/03_feature_engineering_imbalance.ipynb` | ⏳ |
 | 4. Modelling | `notebooks/04_modeling.ipynb` | ⏳ |
 | 5. Evaluation & explainability | `notebooks/05_evaluation_explainability.ipynb` | ⏳ |
@@ -73,7 +73,7 @@ src/            all reusable logic (the notebooks import from here)
   cleaning.py       stateless fixes (sentinel, day counts, placeholder levels, missing flags)
   split.py          stratified 70/15/15 train/validation/test split
   missingness.py    missing-value taxonomy (structural / MAR / informative / MCAR-candidate)
-  stats_tests.py    chi-square + Cramér's V, Mann-Whitney U + rank-biserial r
+  stats_tests.py    chi-square + Cramér's V, Mann-Whitney U + rank-biserial r, correlations, VIF
   transformers.py   fitted steps: HighMissingDropper, Winsorizer, RareCategoryGrouper
   plotting.py       shared chart style
 reports/

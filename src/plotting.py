@@ -55,3 +55,35 @@ def save(fig, name: str) -> None:
 
 def thousands(x, _pos=None) -> str:
     return f"{x:,.0f}"
+
+
+def default_rate_bars(ax, df, col, target, top=None, order="rate", min_n=0, base_rate=None):
+    """Horizontal bars of default rate per level, with 95 % Wilson CIs and the sample size on each bar."""
+    import numpy as np
+    import pandas as pd
+
+    from .stats_tests import wilson_ci
+
+    x = df[col].astype("object").fillna("Missing")
+    g = df.groupby(x, observed=True)[target].agg(["sum", "size"])
+    g = g[g["size"] >= min_n]
+    if top is not None:
+        g = g.nlargest(top, "size")
+    g["rate"] = g["sum"] / g["size"]
+    g = g.sort_values("rate" if order == "rate" else "size")
+    lo, hi = wilson_ci(g["sum"], g["size"])
+    y = np.arange(len(g))
+    ax.barh(y, g["rate"] * 100, color=REPAID, height=0.65)
+    ax.errorbar(g["rate"] * 100, y, xerr=[np.clip(g["rate"] - lo, 0, None) * 100, np.clip(hi - g["rate"], 0, None) * 100],
+                fmt="none", ecolor=TEXT_2, elinewidth=1, capsize=2)
+    ax.set_yticks(y, [str(i) for i in g.index])
+    ax.grid(axis="y", visible=False)
+    xmax = (hi.max() * 100) * 1.35
+    ax.set_xlim(0, xmax)
+    for yi, (r, n, h) in enumerate(zip(g["rate"], g["size"], hi)):
+        ax.text(h * 100 + xmax * 0.01, yi, f"{r:.1%}  n={n:,}", va="center", fontsize=7.5, color=TEXT)
+    if base_rate is not None:
+        ax.axvline(base_rate * 100, color=TEXT_2, ls="--", lw=1)
+    ax.set_xlabel("Default rate (%)")
+    ax.set_title(col, fontsize=10)
+    return g

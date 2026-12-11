@@ -1,0 +1,4 @@
+column,placeholder,train_rows,test_rows,treatment
+CODE_GENDER,XNA,4,0,-> NaN (no information; imputed in-pipeline)
+NAME_FAMILY_STATUS,Unknown,2,0,-> NaN (no information; imputed in-pipeline)
+ORGANIZATION_TYPE,XNA,55374,9274,"-> 'No employer' (real state, matches DAYS_EMPLOYED sentinel)"

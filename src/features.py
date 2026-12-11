@@ -29,8 +29,9 @@ FEATURE_SPECS = {
     "EXT_SOURCE_MEAN": ("mean of available EXT_SOURCE_1..3",
                         "Consensus external credit score; robust to one missing score."),
     "EXT_SOURCE_GEOMEAN": ("(product of available EXT_SOURCE scores) ^ (1 / number available)",
-                           "Multiplicative consensus: like the product, one low score drags it down more than "
-                           "it drags the mean, but it needs only one available score."),
+                           "Replaces the plain product EXT_1 x EXT_2 x EXT_3, which is missing for 64 % of rows "
+                           "(any score missing) and would be dropped by the 60 % rule. Same multiplicative idea: "
+                           "one low score drags it down more than it drags the mean; needs only one score."),
     "EXT_SOURCE_STD": ("std of available EXT_SOURCE_1..3",
                        "Disagreement between external scores = uncertainty about the applicant."),
     "EXT_SOURCE_NAN_COUNT": ("number of missing EXT_SOURCE scores",

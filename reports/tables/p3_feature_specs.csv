@@ -1,0 +1,13 @@
+feature,formula,financial rationale,% missing (train)
+CREDIT_INCOME_RATIO,AMT_CREDIT / AMT_INCOME_TOTAL,Leverage: loan size in years of income. Higher = harder to repay.,0.0
+ANNUITY_INCOME_RATIO,AMT_ANNUITY / AMT_INCOME_TOTAL,"Payment-to-income (debt-service ratio, DTI-like): share of income consumed by the instalment.",0.004181048699926135
+CREDIT_TERM,AMT_ANNUITY / AMT_CREDIT,Repayment speed (≈ 1 / loan term). Short terms mean large instalments; long terms mean longer exposure.,0.004181048699926135
+GOODS_CREDIT_RATIO,AMT_GOODS_PRICE / AMT_CREDIT,"Loan-to-value proxy: < 1 means the loan finances more than the goods (fees, insurance, cash-out).",0.08919570559842421
+DAYS_EMPLOYED_PERCENT,YEARS_EMPLOYED / AGE_YEARS,Job stability relative to life stage: 5 years employed means more at 25 than at 60.,17.940415410416385
+INCOME_PER_PERSON,AMT_INCOME_TOTAL / CNT_FAM_MEMBERS,Disposable income per household member.,0.0009291219333169189
+EXT_SOURCE_MEAN,mean of available EXT_SOURCE_1..3,Consensus external credit score; robust to one missing score.,0.05760555986564898
+EXT_SOURCE_GEOMEAN,(product of available EXT_SOURCE scores) ^ (1 / number available),"Multiplicative consensus: like the product, one low score drags it down more than it drags the mean, but it needs only one available score.",0.05760555986564898
+EXT_SOURCE_STD,std of available EXT_SOURCE_1..3,Disagreement between external scores = uncertainty about the applicant.,12.004255378454591
+EXT_SOURCE_NAN_COUNT,number of missing EXT_SOURCE scores,Thin-file indicator: fewer external records.,0.0
+DOC_COUNT,sum of FLAG_DOCUMENT_*,Paperwork supplied with the application.,0.0
+BUREAU_REQ_TOTAL,sum of AMT_REQ_CREDIT_BUREAU_*,Total recent credit-bureau enquiries: credit-seeking behaviour.,13.555889007093846

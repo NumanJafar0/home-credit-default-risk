@@ -1,0 +1,25 @@
+# Data: raw CSVs are never committed (download from GCR, see README)
+data/
+*.zip
+/DS_Final_Project.pdf
+
+# Fitted models
+models/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+__MACOSX/
+Thumbs.db
+.vscode/
+.idea/

@@ -72,7 +72,7 @@ src/            all reusable logic (the notebooks import from here)
   data_loader.py    loading, shape checks, dtype downcasting
   cleaning.py       stateless fixes (sentinel, day counts, placeholder levels, missing flags)
   split.py          stratified 70/15/15 train/validation/test split
-  missingness.py    missing-value taxonomy (structural / MAR / target-linked / MCAR-candidate)
+  missingness.py    missing-value taxonomy (structural / MAR / informative / MCAR-candidate)
   stats_tests.py    chi-square + Cramér's V, Mann-Whitney U + rank-biserial r
   transformers.py   fitted steps: HighMissingDropper, Winsorizer, RareCategoryGrouper
   plotting.py       shared chart style

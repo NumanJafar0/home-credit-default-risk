@@ -10,7 +10,8 @@ Method (run on the training split only)
    small effect (Cramér's V or |rank-biserial| >= 0.1), missingness is predictable from observed
    data -> **MAR**.
 4. If no observed feature explains it but the flag still shifts the default rate, missingness is
-   not independent of the data, so MCAR is rejected -> **Target-linked (not MCAR)**. This is the
+   not independent of the data, so MCAR is rejected ->
+   **Informative missingness (not MCAR; possible MNAR)**. This is the
    pattern MNAR would produce, but MNAR (missingness driven by the unseen value itself) cannot be
    proven from observed data.
 5. Otherwise -> **MCAR-candidate** ("fail to reject MCAR").
@@ -137,7 +138,7 @@ def build_taxonomy(train: pd.DataFrame, drop_redundant: list[str]) -> pd.DataFra
                 evidence += f"; {st['coverage']:.1%} of nulls are '{st['rule']}'"
         elif (ev["target_p_value"] < TARGET_P
               and abs(np.log(ev["default_rate_if_missing"] / ev["default_rate_if_present"])) >= np.log(TARGET_RR)):
-            mechanism = "Target-linked (not MCAR)"
+            mechanism = "Informative missingness (not MCAR; possible MNAR)"
             evidence = (f"no link to observed features (max {ev['observed_effect']:.3f}), but default rate "
                         f"{ev['default_rate_if_missing']:.1%} when missing vs {ev['default_rate_if_present']:.1%} "
                         f"when present; MCAR rejected, possible MNAR")

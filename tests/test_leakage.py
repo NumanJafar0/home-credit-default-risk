@@ -83,3 +83,46 @@ def test_saved_split_matches_data():
     shares = s.value_counts(normalize=True)
     expected = pd.Series({"train": config.TRAIN_SIZE, "val": config.VAL_SIZE, "test": config.TEST_SIZE})
     assert np.allclose(shares.reindex(expected.index), expected, atol=0.001)
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: engineered features and the preprocessing pipeline
+# ---------------------------------------------------------------------------
+_CLEAN = config.INTERIM_DIR / "train_clean.parquet"
+
+
+@pytest.fixture(scope="module")
+def sample():
+    if not _CLEAN.exists():
+        pytest.skip("cleaned data not generated yet")
+    df = pd.read_parquet(_CLEAN).sample(6000, random_state=0).reset_index(drop=True)
+    return df.drop(columns=[config.TARGET]), df[config.TARGET]
+
+
+def test_domain_features_are_row_independent(sample):
+    from src.features import DomainFeatures
+    X, _ = sample
+    full = DomainFeatures().fit_transform(X)
+    part = DomainFeatures().fit_transform(X.iloc[[5]])
+    pd.testing.assert_frame_equal(full.iloc[[5]], part)
+
+
+def test_preprocessor_transform_does_not_depend_on_other_rows(sample):
+    """Once fitted, a row's encoding must not change with the rows it is transformed alongside."""
+    from src.preprocessing import build_preprocessor
+    X, y = sample
+    prep = build_preprocessor("linear").fit(X.iloc[:4000], y.iloc[:4000])
+    batch = prep.transform(X.iloc[4000:])
+    single = prep.transform(X.iloc[[4000]])
+    np.testing.assert_allclose(batch[[0]], single, rtol=1e-6)
+
+
+def test_prune_and_gender_switches(sample):
+    from src.preprocessing import build_preprocessor
+    X, y = sample
+    pruned = build_preprocessor("tree").fit(X, y).get_feature_names_out()
+    unpruned = build_preprocessor("tree", prune=False).fit(X, y).get_feature_names_out()
+    no_gender = build_preprocessor("tree", drop_gender=True).fit(X, y).get_feature_names_out()
+    assert "AMT_GOODS_PRICE" not in pruned and "AMT_GOODS_PRICE" in unpruned
+    assert "AMT_CREDIT" in pruned and "GOODS_CREDIT_RATIO" in pruned
+    assert not any(n.startswith("CODE_GENDER") for n in no_gender)

@@ -1,0 +1,2 @@
+candidate,params,mean_auc,std_auc,mean_pr_auc,mean_log_loss,mean_fit_s,mean_zero_coef
+0,{},0.7480111751951534,0.001962548176270056,0.22691394386843813,0.2670889846024768,8.124781560897826,0.0

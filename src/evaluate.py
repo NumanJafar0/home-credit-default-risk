@@ -42,3 +42,44 @@ def cv_scores(estimator, X, y, cv=CV, n_jobs=5, scoring=SCORING) -> pd.DataFrame
 def summarise_cv(folds: pd.DataFrame) -> pd.Series:
     """'mean ± std' strings for a fold table."""
     return pd.Series({c: f"{folds[c].mean():.4f} ± {folds[c].std():.4f}" for c in folds.columns})
+
+
+# ---------------------------------------------------------------------------
+# Phase 5: held-out evaluation and threshold tuning
+# ---------------------------------------------------------------------------
+
+EPS = 1e-6
+
+
+def prob_metrics(y, p) -> dict:
+    """Ranking and calibration metrics. Scores are clipped to [EPS, 1 - EPS] for log-loss and Brier
+    (this only matters for OLS, whose scores are not probabilities)."""
+    pc = np.clip(p, EPS, 1 - EPS)
+    return {"roc_auc": roc_auc_score(y, p), "pr_auc": average_precision_score(y, p),
+            "log_loss": log_loss(y, pc), "brier": brier_score_loss(y, pc)}
+
+
+def class1_metrics(y, p, threshold: float) -> dict:
+    """Precision, recall and F1 for class 1 (default) when flagging p >= threshold."""
+    y = np.asarray(y)
+    flag = np.asarray(p) >= threshold
+    tp = int(np.sum(flag & (y == 1)))
+    fp = int(np.sum(flag & (y == 0)))
+    fn = int(np.sum(~flag & (y == 1)))
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"precision": precision, "recall": recall, "f1": f1, "flagged_share": float(flag.mean())}
+
+
+def threshold_curve(y, p, n: int = 400) -> pd.DataFrame:
+    """Precision, recall and F1 over candidate thresholds (quantiles of the scores, so every
+    candidate changes the decision for some applicants)."""
+    grid = np.unique(np.quantile(p, np.linspace(0.0, 0.999, n)))
+    return pd.DataFrame([{"threshold": t, **class1_metrics(y, p, t)} for t in grid])
+
+
+def tune_threshold(y, p, n: int = 400) -> float:
+    """Threshold that maximises class-1 F1. Call it on the validation split only."""
+    curve = threshold_curve(y, p, n)
+    return float(curve.loc[curve["f1"].idxmax(), "threshold"])

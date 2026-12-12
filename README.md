@@ -18,7 +18,7 @@ step that learns from data is fitted on training rows only.
 | 3. Feature engineering & imbalance | `notebooks/03_feature_engineering_imbalance.ipynb` | ✅ done |
 | 4. Modelling | `notebooks/04_modelling.ipynb` | ✅ done |
 | 5. Evaluation & explainability | `notebooks/05_evaluation_explainability.ipynb` | ✅ done |
-| 6. Report & slides | `reports/`, `slides/` | ⏳ |
+| 6. Report & slides | `reports/final_report.pdf`, `slides/viva_slides.pdf` | ✅ done |
 
 ## Leaderboard
 
@@ -79,7 +79,9 @@ The raw CSVs are **not** in this repository (`data/` is git-ignored).
 ```bash
 python run_all.py          # executes every notebook in order, saving outputs in place
 python run_all.py 01       # just Phase 1
-pytest -q                  # anti-leakage tests
+pytest -q                  # 19 tests: anti-leakage, CV equivalence, metrics
+python reports/build_report.py   # rebuild reports/final_report.pdf (needs Edge or Chrome)
+python slides/build_slides.py    # rebuild slides/viva_slides.pdf
 ```
 
 Phase 1 writes `data/interim/train_clean.parquet`, `data/interim/application_test_clean.parquet` and
@@ -108,10 +110,15 @@ src/            all reusable logic (the notebooks import from here)
   explain.py        odds-ratio units, bootstrap CIs, sign checks, joint effects of collinear families
   plotting.py       shared chart style
 reports/
+  final_report.pdf  consolidated report (Work Distribution page first)
+  build_report.py   rebuilds the report from tables/ and figures/
   figures/      every chart used in the report
-  tables/       CSV/JSON outputs (missing taxonomy, outlier summary, split summary, …)
-slides/         viva presentation
-tests/          anti-leakage tests
+  tables/       CSV/JSON outputs (missing taxonomy, outlier summary, split summary, leaderboard, odds ratios, …)
+slides/
+  viva_slides.pdf   viva presentation (16:9)
+  build_slides.py   rebuilds the slides
+tests/          anti-leakage, CV-equivalence and metric tests
+run_all.py      re-executes every notebook in order
 data/           (git-ignored) raw/, interim/, processed/
 ```
 
@@ -134,4 +141,4 @@ data/           (git-ignored) raw/, interim/, processed/
 | 3. Features | domain features & ablation evidence | ColumnTransformer, custom transformers, imbalance pipeline |
 | 4. Modelling | Decision Tree, Random Forest, LightGBM, CV tuning | OLS diagnostic, Logistic Regression (vanilla / L2 / L1) |
 | 5. Evaluation | leaderboard, threshold tuning, ROC/PR curves | odds ratios, error analysis |
-| 6. Docs | README, requirements, run script, tests | report assembly, work-distribution page |
+| 6. Docs | README, requirements, run script, tests, slides | report assembly, work-distribution page |

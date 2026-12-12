@@ -1,0 +1,2 @@
+candidate,params,param_num_leaves,param_min_child_samples,param_colsample_bytree,param_reg_lambda,param_learning_rate,param_n_estimators,mean_auc,std_auc,mean_pr_auc,mean_log_loss,mean_fit_s
+0,"{'num_leaves': 31, 'min_child_samples': 300, 'colsample_bytree': 0.8, 'reg_lambda': 0.0, 'learning_rate': 0.03, 'n_estimators': 664}",31,300,0.8,0.0,0.03,664,0.7662001041164416,0.002910885893044789,0.25080992627984294,0.2438593787378033,30.638439083099364

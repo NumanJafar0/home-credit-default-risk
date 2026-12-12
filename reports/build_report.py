@@ -270,11 +270,11 @@ regression.</p>
 <ul>
 <li><b>Vanilla</b> (C = 10⁶, effectively unpenalised MLE): 0.7502 ± 0.0022.</li>
 <li><b>L2 (ridge)</b>, C = 1: 0.7502 ± 0.0021. The shrinkage path shows correlated pairs, such as the two social-circle counts and credit vs goods price, pulled towards each other as C falls.</li>
-<li><b>L1 (lasso)</b>, C = 1: 0.7505 ± 0.0020. It zeroes 13 of 124 predictors, for example <code>AMT_REQ_CREDIT_BUREAU_HOUR/DAY</code>, <code>ELEVATORS_AVG</code>, <code>LANDAREA_AVG</code> and <code>EXT_SOURCE_NAN_COUNT</code>.</li>
+<li><b>L1 (lasso)</b>, C = 1: 0.7505 ± 0.0020. It zeroes 13 of 124 predictors, for example <code>AMT_REQ_CREDIT_BUREAU_HOUR/DAY</code>, <code>ELEVATORS_AVG</code>, <code>LANDAREA_AVG</code> and <code>EXT_SOURCE_NAN_COUNT</code>. 13 predictors zeroed at C=1; at stronger penalties L1 keeps as few as 43 features for only 0.006 AUC loss (C = 0.01: 0.7449 vs 0.7505).</li>
 </ul>
 <p>With 215k training rows, regularisation barely changes AUC; it matters for coefficient stability and sparsity.</p>
 {fig("p4_l2_shrinkage_path", "Figure 14. L2 coefficient shrinkage under multicollinearity.")}
-{fig("p4_l1_sparsity", "Figure 15. L1 sparsity: number of non-zero coefficients against C.")}
+{fig("p4_l1_sparsity", "Figure 15. L1 sparsity against C. Labels are the mean number of non-zero coefficients over the 5 CV fold fits; at the chosen C = 1 the label is the final model refitted on the whole training split (111 of 124 kept, 13 zeroed), the model used for the odds ratios.")}
 <h3>5.3 Tree-based models</h3>
 <p><b>Decision Tree:</b> depth-limited CART. The grid covered depth, minimum leaf size and <code>class_weight</code>;
 CV picked depth 10, leaf 1000, balanced (0.7261 ± 0.0032). A <b>depth-3 tree</b> gives readable rules:</p>

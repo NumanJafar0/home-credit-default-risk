@@ -16,7 +16,7 @@ step that learns from data is fitted on training rows only.
 | 1. Data cleaning | `notebooks/01_data_cleaning.ipynb` | ✅ done |
 | 2. EDA & statistical testing | `notebooks/02_eda_statistical_tests.ipynb` | ✅ done |
 | 3. Feature engineering & imbalance | `notebooks/03_feature_engineering_imbalance.ipynb` | ✅ done |
-| 4. Modelling | `notebooks/04_modeling.ipynb` | ⏳ |
+| 4. Modelling | `notebooks/04_modelling.ipynb` | ✅ done |
 | 5. Evaluation & explainability | `notebooks/05_evaluation_explainability.ipynb` | ⏳ |
 | 6. Report & slides | `reports/`, `slides/` | ⏳ |
 
@@ -63,6 +63,10 @@ pytest -q                  # anti-leakage tests
 Phase 1 writes `data/interim/train_clean.parquet`, `data/interim/application_test_clean.parquet` and
 `data/processed/split_indices.parquet`; later phases read these files.
 
+Phase 4 (modelling) takes about 75 minutes from scratch on an 8-core, 16 GB machine. It saves a
+checkpoint per model in `models/cache/`, so an interrupted run resumes where it stopped and a re-run with
+all checkpoints present takes a few minutes. Delete `models/cache/` to recompute every model.
+
 ## Repository layout
 
 ```
@@ -78,6 +82,7 @@ src/            all reusable logic (the notebooks import from here)
   features.py       12 domain features (row-wise) + evidence-based pruning list
   preprocessing.py  build_preprocessor(): the full leak-free ColumnTransformer pipeline
   evaluate.py       5-fold stratified CV scoring
+  models.py         model factories, search spaces, fold-precomputing CV search, per-model checkpoints
   plotting.py       shared chart style
 reports/
   figures/      every chart used in the report

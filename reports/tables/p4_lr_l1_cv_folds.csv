@@ -1,0 +1,6 @@
+candidate,params,param_C,param_penalty,fold,roc_auc,pr_auc,log_loss,brier,fit_s,n_zero_coef,model,config
+9,"{'C': 1.0, 'penalty': 'l1'}",1.0,l1,0,0.7513950813025434,0.22655201144967202,0.2485529511430128,0.06845983249379774,3.3332056999206543,10,"Logistic Regression (L1, C=1)","lasso, C tuned by 5-fold CV, no reweighting"
+9,"{'C': 1.0, 'penalty': 'l1'}",1.0,l1,1,0.7490065872006213,0.22477274932316121,0.2491403394147578,0.06856178707973162,3.5368056297302246,12,"Logistic Regression (L1, C=1)","lasso, C tuned by 5-fold CV, no reweighting"
+9,"{'C': 1.0, 'penalty': 'l1'}",1.0,l1,2,0.7491058966047296,0.2318824484637907,0.2486736116616839,0.06837990970593526,3.095092535018921,14,"Logistic Regression (L1, C=1)","lasso, C tuned by 5-fold CV, no reweighting"
+9,"{'C': 1.0, 'penalty': 'l1'}",1.0,l1,3,0.7491631727971171,0.22902370405742156,0.24888982559180642,0.06847078263413019,2.5266523361206055,10,"Logistic Regression (L1, C=1)","lasso, C tuned by 5-fold CV, no reweighting"
+9,"{'C': 1.0, 'penalty': 'l1'}",1.0,l1,4,0.753634518704018,0.23797192739745987,0.24738580177705438,0.06805722451917824,2.4158096313476562,14,"Logistic Regression (L1, C=1)","lasso, C tuned by 5-fold CV, no reweighting"

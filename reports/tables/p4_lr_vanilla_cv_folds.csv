@@ -1,0 +1,6 @@
+candidate,params,param_C,param_penalty,fold,roc_auc,pr_auc,log_loss,brier,fit_s,n_zero_coef,model,config
+0,"{'C': 1000000.0, 'penalty': 'l2'}",1000000.0,l2,0,0.7513489798538849,0.22591115147060245,0.248602476831276,0.06848388118290476,65.51580810546875,2,"Logistic Regression (vanilla, C=1e6)","weak-penalty MLE baseline, no reweighting"
+0,"{'C': 1000000.0, 'penalty': 'l2'}",1000000.0,l2,1,0.7486014948907207,0.22452930962679257,0.24923387267977146,0.06857813071947229,70.52069044113159,2,"Logistic Regression (vanilla, C=1e6)","weak-penalty MLE baseline, no reweighting"
+0,"{'C': 1000000.0, 'penalty': 'l2'}",1000000.0,l2,2,0.7487990177900129,0.23168660622657047,0.2487402398351914,0.06839178774368741,67.49258661270142,2,"Logistic Regression (vanilla, C=1e6)","weak-penalty MLE baseline, no reweighting"
+0,"{'C': 1000000.0, 'penalty': 'l2'}",1000000.0,l2,3,0.7485229621033314,0.22809098406268888,0.2490976219083006,0.06850524894986469,66.1036651134491,2,"Logistic Regression (vanilla, C=1e6)","weak-penalty MLE baseline, no reweighting"
+0,"{'C': 1000000.0, 'penalty': 'l2'}",1000000.0,l2,4,0.7534794141642418,0.2371877022466693,0.24743711117087913,0.06807501917379678,65.40584945678711,2,"Logistic Regression (vanilla, C=1e6)","weak-penalty MLE baseline, no reweighting"

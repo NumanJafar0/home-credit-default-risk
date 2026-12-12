@@ -1,0 +1,2 @@
+candidate,params,param_C,param_penalty,param_class_weight,mean_auc,std_auc,mean_pr_auc,mean_log_loss,mean_fit_s,mean_zero_coef
+0,"{'C': 1.0, 'penalty': 'l2', 'class_weight': 'balanced'}",1.0,l2,balanced,0.750275491466928,0.002080493774945663,0.22875943552246972,0.5903309876743765,98.82987699508666,2.0

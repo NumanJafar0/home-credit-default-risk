@@ -44,6 +44,8 @@ computed on clipped scores. Sorted by test ROC-AUC.
 * **Imbalance:** the unweighted models are trained without reweighting, and their threshold is tuned instead.
   The reweighted rows show why: their AUC is the same or only slightly higher, and their tuned F1 is no better,
   but log-loss and Brier are 2–3 times worse.
+* **Unlabelled `application_test.csv`:** predictions from the saved LightGBM and L1 pipelines (probability and
+  decision at the tuned threshold, per `SK_ID_CURR`) are in `reports/tables/application_test_predictions.csv`.
 * **Odds ratios** come from the L1 logistic regression with 200-resample bootstrap CIs. They are in
   `notebooks/05_evaluation_explainability.ipynb` and `reports/tables/p5_*`.
 

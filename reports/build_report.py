@@ -111,6 +111,46 @@ def work_distribution():
     return table(df)
 
 
+def app_test_section():
+    pr = pd.read_csv(TABLES / "application_test_predictions.csv")
+    dr = pd.read_csv(TABLES / "application_test_drift.csv", index_col=0)
+    lb = pd.read_csv(TABLES / "p5_leaderboard.csv").set_index("key")
+    n = len(pr)
+    cuts = [0, 0.05, 0.10, lb.loc["lgbm", "tuned thr"], 0.20, 0.30, 1.0001]
+    names = ["< 5 %", "5–10 %", f"10 % – {cuts[3]:.1%} (below threshold)", f"{cuts[3]:.1%} – 20 %", "20–30 %", "≥ 30 %"]
+    band = pd.cut(pr["p_default_lgbm"], cuts, right=False, labels=names).value_counts().reindex(names)
+    flag = {k: (int(pr[f"flag_{k}"].sum()), pr[f"flag_{k}"].mean()) for k in ("lgbm", "lr_l1")}
+    t = pd.DataFrame({"LightGBM predicted P(default)": names, "Applicants": band.map("{:,}".format).to_numpy(),
+                      "Share": (band / n * 100).map(lambda v: f"{v:.1f} %").to_numpy(),
+                      "Decision": ["approve"] * 3 + ["flag for review"] * 3})
+    agree = (pr.flag_lgbm == pr.flag_lr_l1).mean()
+    ct = dr.loc["NAME_CONTRACT_TYPE (revolving share)"]
+    e1 = dr.loc["EXT_SOURCE_1"]
+    return f"""
+<h3>8.1 Scoring the unlabelled <code>application_test.csv</code></h3>
+<p>The saved LightGBM and L1 pipelines scored all {n:,} applicants in the unlabelled file. Nothing was refitted on
+this file, and each model used its own threshold tuned on validation.</p>
+<ul>
+<li><b>LightGBM</b> flags <b>{flag['lgbm'][0]:,} applicants ({flag['lgbm'][1]:.1%})</b> at {lb.loc['lgbm', 'tuned thr']:.3f}.</li>
+<li><b>L1 logistic regression</b> flags {flag['lr_l1'][0]:,} ({flag['lr_l1'][1]:.1%}) at {lb.loc['lr_l1', 'tuned thr']:.3f}.</li>
+<li>The two models agree on {agree:.1%} of decisions.</li>
+<li>Mean predicted risk is {pr.p_default_lgbm.mean():.1%}, against 8.07 % in the labelled data.</li>
+</ul>
+<p><b>Drift check.</b> The score distribution is stable: the population stability index (PSI) against the held-out
+test split's risk deciles is {dr.loc['LightGBM score (risk deciles)', 'PSI']:.3f}. As a guide, a PSI below 0.10 is stable,
+0.10–0.25 a moderate shift and above 0.25 a large shift. On the inputs:</p>
+<ul>
+<li>the external scores, amounts, age and employment length all stay below 0.10;</li>
+<li>the one clear shift is the loan mix: revolving loans are {ct['median (train)']:.1%} of training applications but only
+{ct['median (application_test)']:.1%} of this file (PSI {ct['PSI']:.2f});</li>
+<li><code>EXT_SOURCE_1</code> is missing less often ({e1['missing (application_test)']:.0%} vs {e1['missing (train)']:.0%}).</li>
+</ul>
+<p>Predictions are in <code>reports/tables/application_test_predictions.csv</code>: <code>SK_ID_CURR</code>, then each model's
+probability and decision.</p>
+{table(t, num_cols=["Applicants", "Share"])}
+"""
+
+
 def body():
     lb = pd.read_csv(TABLES / "p5_leaderboard.csv").set_index("key")
     rules = pd.read_csv(TABLES / "p4_dt_depth3_rules.csv")
@@ -386,6 +426,7 @@ information (for example bureau history), not a different threshold.</p>
 <li>segment-specific thresholds, chosen on validation, would be the next step if these groups matter to the lender.</li>
 </ul>
 {fig("p5_error_segments", "Figure 22. Recall and false-positive rate by segment; dashed lines are the overall rates.")}
+{app_test_section()}
 
 <h2 class="page">9. Phase 6: Repository and reproducibility</h2>
 <ul>

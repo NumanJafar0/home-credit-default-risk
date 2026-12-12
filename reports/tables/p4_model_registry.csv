@@ -1,0 +1,10 @@
+key,model,file,kind,params,search_s,refit_s
+ols,OLS (diagnostic),ols.joblib,linear,{},43,6
+lr_vanilla,"Logistic Regression (vanilla, C=1e6)",lr_vanilla.joblib,linear,"{""C"": 1000000.0, ""penalty"": ""l2""}",71,35
+lr_l2,"Logistic Regression (L2, C=1)",lr_l2.joblib,linear,"{""C"": 1.0, ""penalty"": ""l2""}",305,35
+lr_l1,"Logistic Regression (L1, C=1)",lr_l1.joblib,linear,"{""C"": 1.0, ""penalty"": ""l1""}",32,5
+lr_l2_balanced,"Logistic Regression (L2, C=1, class_weight=balanced)",lr_l2_balanced.joblib,linear,"{""C"": 1.0, ""penalty"": ""l2"", ""class_weight"": ""balanced""}",110,54
+dt,"Decision Tree (depth=10, leaf=1000, cw=balanced)",dt.joblib,tree,"{""max_depth"": 10, ""min_samples_leaf"": 1000, ""class_weight"": ""balanced""}",263,10
+rf,"Random Forest (n=400, depth=16, leaf=20, mf=sqrt, cw=balanced)",rf.joblib,tree,"{""n_estimators"": 400, ""max_depth"": 16, ""min_samples_leaf"": 20, ""max_features"": ""sqrt"", ""max_samples"": 0.5, ""class_weight"": ""balanced""}",344,76
+rf_comparison,"Random Forest (n=400, depth=16, leaf=20, mf=sqrt, cw=None) [comparison]",rf_comparison.joblib,tree,"{""n_estimators"": 400, ""max_depth"": 16, ""min_samples_leaf"": 20, ""max_features"": ""sqrt"", ""max_samples"": 0.5, ""class_weight"": null}",490,115
+lgbm,"LightGBM (extra; leaves=31, lr=0.03, trees=664)",lgbm.joblib,tree,"{""num_leaves"": 31, ""min_child_samples"": 300, ""colsample_bytree"": 0.8, ""reg_lambda"": 0.0, ""learning_rate"": 0.03, ""n_estimators"": 664}",54,14
